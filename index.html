@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manifesto de Almoxarifado — TG 02-076</title>
+<link rel="shortcut icon" href="img/images.jpg" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-pending">
+
+<div class="app-shell">
+
+  <!-- ===================== MENU LATERAL ===================== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="unit-seal">TG<br>02-076</div>
+      <div class="sidebar-brand-text">
+        <p class="eyebrow">TG 02-076</p>
+        <p class="sidebar-brand-sub">Almoxarifado</p>
+      </div>
+    </div>
+
+    <nav class="side-nav" role="tablist" aria-label="Seções do sistema">
+      <p class="side-section-label">Operação</p>
+      <button class="tab-btn side-link is-active" data-tab="itens" role="tab" aria-selected="true">
+        <span class="side-icon">▤</span> Itens
+      </button>
+      <button class="tab-btn side-link" data-tab="movimentar" role="tab" aria-selected="false">
+        <span class="side-icon">⇄</span> Movimentar
+      </button>
+      <button class="tab-btn side-link" data-tab="historico" role="tab" aria-selected="false">
+        <span class="side-icon">▥</span> Histórico
+      </button>
+      <button class="tab-btn side-link" data-tab="consultas" role="tab" aria-selected="false">
+        <span class="side-icon">⌕</span> Consultas
+      </button>
+
+      <p class="side-section-label admin-only">Cadastros</p>
+      <button class="tab-btn side-link admin-only" data-tab="categorias" role="tab" aria-selected="false">
+        <span class="side-icon">▦</span> Categorias
+      </button>
+      <button class="tab-btn side-link admin-only" data-tab="locais" role="tab" aria-selected="false">
+        <span class="side-icon">▨</span> Localizações
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      Projeto Integrador II
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <!-- ===================== CABEÇALHO ===================== -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="masthead-text">
+          <p class="eyebrow">Tiro de Guerra 02-076 · Itapetininga/SP</p>
+          <h1>Manifesto de Almoxarifado</h1>
+          <p class="subtitle">Lançamento, organização e rastreamento de itens</p>
+        </div>
+      </div>
+      <div class="masthead-right">
+        <div class="session-badge">
+          <span class="session-role" id="session-role"></span>
+          <span class="session-name" id="session-name"></span>
+          <button type="button" class="btn-logout" id="btn-logout">Sair</button>
+        </div>
+        <div class="clock">
+          <span id="rel-date"></span>
+          <span id="rel-time"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== FAIXA DE INDICADORES ===================== -->
+    <section class="ledger-strip" aria-label="Indicadores gerais">
+      <div class="ledger-stat">
+        <span class="ledger-num" id="stat-total">0</span>
+        <span class="ledger-label">Itens cadastrados</span>
+      </div>
+      <div class="ledger-div"></div>
+      <div class="ledger-stat">
+        <span class="ledger-num" id="stat-unidades">0</span>
+        <span class="ledger-label">Unidades em estoque</span>
+      </div>
+      <div class="ledger-div"></div>
+      <div class="ledger-stat ledger-stat--alert">
+        <span class="ledger-num" id="stat-baixo">0</span>
+        <span class="ledger-label">Abaixo do mínimo</span>
+      </div>
+      <div class="ledger-div"></div>
+      <div class="ledger-stat">
+        <span class="ledger-num" id="stat-mov">0</span>
+        <span class="ledger-label">Movimentações hoje</span>
+      </div>
+    </section>
+
+    <!-- ===================== NAVEGAÇÃO MÓVEL (abas horizontais em telas pequenas) ===================== -->
+    <nav class="tabs mobile-tabs" role="tablist" aria-label="Seções do sistema (atalho)">
+      <button class="tab-btn is-active" data-tab="itens" role="tab" aria-selected="true">Itens</button>
+      <button class="tab-btn" data-tab="movimentar" role="tab" aria-selected="false">Movimentar</button>
+      <button class="tab-btn" data-tab="historico" role="tab" aria-selected="false">Histórico</button>
+      <button class="tab-btn" data-tab="consultas" role="tab" aria-selected="false">Consultas</button>
+      <button class="tab-btn admin-only" data-tab="categorias" role="tab" aria-selected="false">Categorias</button>
+      <button class="tab-btn admin-only" data-tab="locais" role="tab" aria-selected="false">Locais</button>
+    </nav>
+
+    <!-- ===================== ABA: ITENS ===================== -->
+    <section class="tab-panel is-active" id="panel-itens" role="tabpanel">
+
+      <div class="panel-grid">
+
+        <!-- Formulário de cadastro -->
+        <div class="card form-card admin-only">
+          <div class="card-tag">REQUISIÇÃO Nº <span id="next-code">001</span></div>
+          <h2>Cadastrar item</h2>
+          <form id="item-form" autocomplete="off">
+            <div class="field">
+              <label for="f-nome">Descrição do item</label>
+              <input type="text" id="f-nome" placeholder="Ex.: Capacete de campanha" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-categoria">Categoria</label>
+                <select id="f-categoria" required>
+                  <option value="" disabled selected>Selecione</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-local">Localização</label>
+                <select id="f-local" required>
+                  <option value="" disabled selected>Selecione</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-qtd">Quantidade inicial</label>
+                <input type="number" id="f-qtd" min="0" step="1" value="0" required>
+              </div>
+              <div class="field">
+                <label for="f-min">Estoque mínimo</label>
+                <input type="number" id="f-min" min="0" step="1" value="1" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Lançar no manifesto</button>
+            <p class="hint" id="item-form-hint"></p>
+          </form>
+        </div>
+
+        <!-- Lista de itens -->
+        <div class="card list-card">
+          <div class="list-toolbar">
+            <input type="search" id="search-input" placeholder="Buscar por descrição ou código…">
+            <select id="filter-categoria">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table id="items-table">
+              <thead>
+                <tr>
+                  <th>Cód.</th>
+                  <th>Descrição</th>
+                  <th>Categoria</th>
+                  <th>Local</th>
+                  <th>Qtd.</th>
+                  <th>Mín.</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="items-tbody">
+                <!-- linhas geradas via JS -->
+              </tbody>
+            </table>
+            <p class="empty-state" id="items-empty">Nenhum item lançado ainda. Preencha a requisição ao lado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABA: MOVIMENTAR ===================== -->
+    <section class="tab-panel" id="panel-movimentar" role="tabpanel">
+      <div class="card move-card">
+        <div class="card-tag">GUIA DE MOVIMENTAÇÃO</div>
+        <h2>Registrar entrada ou saída</h2>
+        <form id="move-form" autocomplete="off">
+          <div class="field">
+            <label for="m-item">Item</label>
+            <select id="m-item" required>
+              <option value="" disabled selected>Selecione um item cadastrado</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Tipo de movimentação</label>
+              <div class="segmented">
+                <input type="radio" name="m-tipo" id="m-entrada" value="entrada" checked>
+                <label for="m-entrada">Entrada</label>
+                <input type="radio" name="m-tipo" id="m-saida" value="saida">
+                <label for="m-saida">Saída</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-qtd">Quantidade</label>
+              <input type="number" id="m-qtd" min="1" step="1" value="1" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="m-resp">Responsável</label>
+            <input type="text" id="m-resp" placeholder="Ex.: Subten. Falcão" required>
+          </div>
+
+          <div class="field">
+            <label for="m-obs">Observação (opcional)</label>
+            <input type="text" id="m-obs" placeholder="Ex.: Recebimento de fornecedor / uso em instrução">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Confirmar movimentação</button>
+        </form>
+        <p class="hint" id="move-hint"></p>
+      </div>
+    </section>
+
+    <!-- ===================== ABA: HISTÓRICO ===================== -->
+    <section class="tab-panel" id="panel-historico" role="tabpanel">
+      <div class="card history-card">
+        <div class="card-tag">LIVRO DE REGISTRO</div>
+        <h2>Histórico de movimentações</h2>
+        <div class="table-wrap">
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Item</th>
+                <th>Tipo</th>
+                <th>Qtd.</th>
+                <th>Responsável</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+          <p class="empty-state" id="history-empty">Nenhuma movimentação registrada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABA: CONSULTAS ===================== -->
+    <section class="tab-panel" id="panel-consultas" role="tabpanel">
+      <div class="panel-grid panel-grid--consulta">
+
+        <div class="card consulta-card">
+          <div class="card-tag">FILTROS</div>
+          <h2>Consultar movimentações</h2>
+          <form id="consulta-form" autocomplete="off">
+            <div class="field">
+              <label for="c-data">Data específica</label>
+              <input type="date" id="c-data">
+            </div>
+            <div class="field">
+              <label for="c-mes">Mês</label>
+              <input type="month" id="c-mes">
+            </div>
+            <div class="field">
+              <label for="c-categoria">Categoria</label>
+              <select id="c-categoria">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-tipo">Tipo</label>
+              <select id="c-tipo">
+                <option value="">Entradas e saídas</option>
+                <option value="entrada">Somente entradas</option>
+                <option value="saida">Somente saídas</option>
+              </select>
+            </div>
+
+            <div class="consulta-actions">
+              <button type="submit" class="btn btn-primary">Consultar</button>
+              <button type="button" class="btn btn-ghost" id="btn-limpar-consulta">Limpar filtros</button>
+            </div>
+            <p class="hint">Preencha data ou mês (não é necessário os dois), categoria e/ou tipo, e toque em Consultar.</p>
+          </form>
+        </div>
+
+        <div class="card consulta-resultado-card">
+          <div class="card-tag">RESULTADO</div>
+          <h2>Movimentações encontradas</h2>
+          <div class="consulta-resumo" id="consulta-resumo"></div>
+          <div class="table-wrap">
+            <table id="consulta-table">
+              <thead>
+                <tr>
+                  <th>Data/Hora</th>
+                  <th>Item</th>
+                  <th>Categoria</th>
+                  <th>Tipo</th>
+                  <th>Qtd.</th>
+                  <th>Responsável</th>
+                  <th>Observação</th>
+                </tr>
+              </thead>
+              <tbody id="consulta-tbody"></tbody>
+            </table>
+            <p class="empty-state" id="consulta-empty">Ajuste os filtros e toque em "Consultar" para ver os resultados.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== ABA: CATEGORIAS ===================== -->
+    <section class="tab-panel" id="panel-categorias" role="tabpanel">
+      <div class="card cadastro-lista-card">
+        <div class="card-tag">CADASTRO</div>
+        <h2>Categorias de itens</h2>
+        <p class="panel-desc">Categorias cadastradas aqui aparecem no formulário de lançamento de itens.</p>
+
+        <form id="categoria-form" class="cadastro-inline" autocomplete="off">
+          <div class="field">
+            <label for="cat-nome">Nova categoria</label>
+            <input type="text" id="cat-nome" placeholder="Ex.: Material de saúde" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-inline">Adicionar</button>
+        </form>
+
+        <ul class="tag-list" id="categorias-lista"></ul>
+        <p class="empty-state" id="categorias-empty">Nenhuma categoria cadastrada.</p>
+      </div>
+    </section>
+
+    <!-- ===================== ABA: LOCALIZAÇÕES ===================== -->
+    <section class="tab-panel" id="panel-locais" role="tabpanel">
+      <div class="card cadastro-lista-card">
+        <div class="card-tag">CADASTRO</div>
+        <h2>Localizações do almoxarifado</h2>
+        <p class="panel-desc">Localizações cadastradas aqui aparecem no formulário de lançamento de itens.</p>
+
+        <form id="local-form" class="cadastro-inline" autocomplete="off">
+          <div class="field">
+            <label for="loc-nome">Nova localização</label>
+            <input type="text" id="loc-nome" placeholder="Ex.: Prateleira B-3" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-inline">Adicionar</button>
+        </form>
+
+        <ul class="tag-list" id="locais-lista"></ul>
+        <p class="empty-state" id="locais-empty">Nenhuma localização cadastrada.</p>
+      </div>
+    </section>
+
+    <footer class="masthead-footer">
+      <span>Projeto Integrador II · Almoxarifado do Tiro de Guerra 02-076</span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
